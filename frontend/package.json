@@ -1,0 +1,20 @@
+{
+  "name": "taobao-ai-customer-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "淘宝风格AI智能客服前端",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.1"
+  }
+}

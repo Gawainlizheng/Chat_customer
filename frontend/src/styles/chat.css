@@ -1,0 +1,661 @@
+/* ============================================================
+   全局样式 - 淘宝风格 AI 客服
+   主色: 橙红 #FF4400  副色: 浅橙 #FFF3EE  背景: #F4F5F7
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  background: #F4F5F7;
+  height: 100vh;
+  overflow: hidden;
+  font-size: 14px;
+  color: #333;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── App 根布局 ─────────────────────────────────────── */
+.app-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  height: 100vh;
+  max-height: 800px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+/* ── 头部 ─────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #FF4400 0%, #FF6633 100%);
+  color: #fff;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-avatar {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.header-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.3); }
+  50%       { box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.1); }
+}
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-icon:hover { background: rgba(255, 255, 255, 0.28); }
+.btn-icon--active { background: rgba(255, 255, 255, 0.35); }
+
+/* ── 主体区域 ─────────────────────────────────────── */
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── 聊天窗口（消息列表）───────────────────────────── */
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  background: #F8F9FA;
+  padding: 16px;
+  scroll-behavior: smooth;
+}
+
+.chat-window::-webkit-scrollbar { width: 4px; }
+.chat-window::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── 气泡行 ──────────────────────────────────────── */
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.bubble-row--user {
+  flex-direction: row-reverse;
+}
+
+.bubble-avatar {
+  font-size: 22px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.bubble-avatar--user {
+  font-size: 20px;
+}
+
+.bubble-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 68%;
+}
+
+/* ── 消息气泡 ─────────────────────────────────────── */
+.bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  line-height: 1.6;
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-size: 14px;
+  position: relative;
+}
+
+.bubble--ai {
+  background: #fff;
+  color: #333;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.bubble--user {
+  background: linear-gradient(135deg, #FF4400, #FF6633);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* 流式输出光标 */
+.streaming-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #666;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 0.8s step-end infinite;
+}
+.bubble--user .streaming-cursor { background: rgba(255,255,255,0.8); }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* 时间戳 */
+.bubble-time {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 3px;
+  padding-left: 2px;
+}
+.bubble-time--right { text-align: right; padding-right: 2px; }
+
+/* ── 打字动画（三个点）───────────────────────────── */
+.typing-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+}
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  background: #ccc;
+  border-radius: 50%;
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+  40%           { transform: scale(1.2); opacity: 1; }
+}
+
+/* ── 输入栏 ──────────────────────────────────────── */
+.input-bar {
+  border-top: 1px solid #EBEBEB;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.quick-phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.quick-phrase-btn {
+  background: #FFF3EE;
+  border: 1px solid #FFD0BD;
+  color: #FF4400;
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.quick-phrase-btn:hover { background: #FFE4D9; }
+
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.btn-quick-toggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.btn-quick-toggle:hover { opacity: 1; }
+
+.input-textarea {
+  flex: 1;
+  border: 1.5px solid #E0E0E0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+  min-height: 38px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.input-textarea:focus { border-color: #FF4400; }
+.input-textarea:disabled { background: #F9F9F9; }
+
+.btn-send {
+  background: linear-gradient(135deg, #FF4400, #FF6633);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 18px;
+  height: 38px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-send:hover:not(.btn-send--disabled) { opacity: 0.9; transform: translateY(-1px); }
+.btn-send--disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.input-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #C0C0C0;
+  padding: 0 0 8px;
+}
+
+/* ── 知识库侧边栏 ─────────────────────────────────── */
+.kb-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  border-left: 1px solid #EBEBEB;
+  overflow-y: auto;
+  background: #FAFAFA;
+}
+
+.kb-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kb-panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 统计信息 */
+.kb-stats {
+  display: flex;
+  gap: 12px;
+  background: #FFF3EE;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.kb-stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.kb-stat-label {
+  font-size: 11px;
+  color: #888;
+}
+
+.kb-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FF4400;
+}
+
+/* 上传区 */
+.kb-upload-area {
+  background: #fff;
+  border: 1.5px dashed #FFD0BD;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+.kb-upload-hint {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px;
+}
+.btn-upload {
+  display: inline-block;
+  background: linear-gradient(135deg, #FF4400, #FF6633);
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-upload:hover { opacity: 0.88; }
+.btn-upload--disabled { opacity: 0.55; cursor: not-allowed; }
+
+.upload-msg {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.upload-msg--ok  { color: #22c55e; }
+.upload-msg--err { color: #ef4444; }
+
+/* 文档列表 */
+.kb-list-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kb-doc-count {
+  background: #FF4400;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 11px;
+  padding: 0 6px;
+  line-height: 16px;
+}
+
+.kb-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kb-empty {
+  font-size: 12px;
+  color: #aaa;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.kb-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: 1px solid #F0F0F0;
+}
+.kb-doc-icon { font-size: 18px; flex-shrink: 0; }
+.kb-doc-info { flex: 1; overflow: hidden; }
+.kb-doc-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kb-doc-meta { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+.btn-delete {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.5;
+  flex-shrink: 0;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: opacity 0.2s, background 0.2s;
+}
+.btn-delete:hover { opacity: 1; background: #FEE2E2; }
+
+/* 检索测试区 */
+.kb-test-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kb-test-input {
+  border: 1.5px solid #E0E0E0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.kb-test-input:focus { border-color: #FF4400; }
+
+.btn-test {
+  background: #FFF3EE;
+  color: #FF4400;
+  border: 1px solid #FFD0BD;
+  border-radius: 6px;
+  padding: 6px 0;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.btn-test:hover:not(:disabled) { background: #FFE4D9; }
+.btn-test:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.kb-test-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #555;
+}
+.kb-test-chunk {
+  background: #fff;
+  border: 1px solid #F0F0F0;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+.kb-chunk-idx {
+  font-weight: 700;
+  color: #FF4400;
+  flex-shrink: 0;
+}
+
+/* ── ChromaDB 管理工具 ─────────────────────────────── */
+.kb-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-tool {
+  flex: 1;
+  background: #FFF3EE;
+  color: #FF4400;
+  border: 1px solid #FFD0BD;
+  border-radius: 6px;
+  padding: 6px 0;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.btn-tool:hover { background: #FFE4D9; }
+
+/* ── 文档操作按钮 ─────────────────────────────────── */
+.kb-doc-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.btn-view {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: opacity 0.2s, background 0.2s;
+}
+.btn-view:hover { opacity: 1; background: #E8F5E9; }
+
+/* ── 片段列表区 ──────────────────────────────────── */
+.kb-chunks-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #EBEBEB;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.kb-search-input {
+  border: 1.5px solid #E0E0E0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.kb-search-input:focus { border-color: #FF4400; }
+
+/* ── 片段项 ──────────────────────────────────────── */
+.kb-chunk-item {
+  background: #fff;
+  border: 1px solid #F0F0F0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.kb-chunk-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.kb-chunk-header:hover { background: #FAFAFA; }
+
+.btn-expand {
+  background: none;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  color: #888;
+}
+
+.kb-chunk-preview {
+  flex: 1;
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-delete-chunk {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.4;
+  padding: 0 2px;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+.btn-delete-chunk:hover { opacity: 1; color: #ef4444; }
+
+.kb-chunk-content {
+  padding: 8px;
+  border-top: 1px solid #F0F0F0;
+  background: #FAFAFA;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #555;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.kb-chunk-content p {
+  margin: 0;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.kb-chunk-meta {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #E0E0E0;
+  color: #aaa;
+}
+

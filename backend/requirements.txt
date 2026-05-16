@@ -1,0 +1,36 @@
+# ============================================================
+# 淘宝 AI 智能客服系统 - 后端依赖
+# 安装命令: pip install -r requirements.txt
+# ============================================================
+
+# ---- Web 框架 ----
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9     # 文件上传支持
+
+# ---- 数据验证 ----
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+
+# ---- LLM 客户端 ----
+openai>=1.12.0              # DeepSeek + OpenAI（兼容接口）
+anthropic>=0.20.0           # Claude
+
+# ---- RAG / 向量数据库 ----
+langchain>=0.2.0
+langchain-community>=0.2.0  # HuggingFaceEmbeddings 等社区组件
+langchain-chroma>=0.1.0     # ChromaDB LangChain 封装（若安装失败可删除，代码会自动回退到 langchain_community）
+chromadb>=0.5.0             # 向量数据库
+
+# ---- 嵌入模型 ----
+sentence-transformers>=2.6.0
+torch>=2.0.0                # sentence-transformers 依赖（CPU 版本够用）
+
+# ---- 文件处理 ----
+pypdf>=4.0.0                # PDF 文本提取
+pandas>=2.0.0               # Excel / CSV 读取
+openpyxl>=3.1.0             # xlsx 支持
+aiofiles>=23.2.1            # 异步文件写入
+
+# ---- 工具 ----
+python-dotenv>=1.0.0        # .env 文件加载（pydantic-settings 会自动用）
